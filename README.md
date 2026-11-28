@@ -28,3 +28,9 @@ Wiring: jumper PA8 to PA0. Analog Discovery 2 strobe output (0 to 3.3 V) to PB10
 Every command replies `OK` or `ERR <code> <reason>`.
 
 Times in the dump are raw TIM2 ticks of 12.5 ns. Subtract them as unsigned 32-bit so the wrap at 53.7 s is harmless.
+
+## Repository layout
+
+- `docs/P1_P2_interface.md`: link and wiring spec agreed with the P1 team
+- `tools/`: host scripts for running captures and analyzing dumps (see `tools/README.md`)
+- `data/raw/`: raw dumps from every test run, committed with their run conditions

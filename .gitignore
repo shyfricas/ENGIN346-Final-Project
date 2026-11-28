@@ -3,3 +3,4 @@ Listings/
 DebugConfig/
 *.uvguix.*
 build_log.txt
+__pycache__/

@@ -16,6 +16,7 @@
 #  Needs numpy, and matplotlib only for --hist.
 
 import argparse
+import glob
 import sys
 
 import numpy as np
@@ -214,6 +215,16 @@ def main():
     p.set_defaults(fn=cmd_clock)
 
     args = ap.parse_args()
+    # Windows shells pass "data/raw/*.txt" through as text, so expand it here
+    if hasattr(args, "files"):
+        found = []
+        for pattern in args.files:
+            matches = sorted(glob.glob(pattern))
+            if not matches:
+                sys.exit(f"no files match {pattern}")
+            found.extend(matches)
+        args.files = found
+        print(f"{len(found)} file(s): " + ", ".join(found))
     args.fn(args)
 
 

@@ -3,32 +3,45 @@
 #include "UART.h"
 #include "trigger.h"
 #include "capture.h"
+#include "load.h"
+#include "OLED.h"
 #include "cmd.h"
 
 /*
 	ENGIN 346 Final Project, Team 2: radar trigger and timestamping unit
 	Week 1: hardware trigger on PA.8, trigger and strobe timestamps on TIM2
+	Week 2: software trigger on PA.9, load conditions, OLED status
 
 	Tera Term: STLink Virtual Com Port, 460800 baud, Setup > Terminal > New-line Receive = AUTO
-	Jumper PA.8 (D7) to PA.0 (A0). AD2 strobe (0 to 3.3 V) to PB.10 (D6).
+	Jumper PA.8 (D7) to PA.0 (A0), or PA.9 (D8) to PA.0 for the software trigger.
+	AD2 strobe (0 to 3.3 V) to PB.10 (D6). Debug pin PA.10 (D2).
+	OLED: SCL PB.8 (D15), SDA PB.9 (D14), 3.3 V.
 
-	TRIG 1000      start the trigger at 1 kHz
-	CAPTURE 100    record 100 triggers and the strobes between them, then dump
-	STAT?          trigger, PSC, ARR, capture state
-	TRIGOFF        stop the trigger
+	TRIG 1000        hardware trigger at 1 kHz
+	TRIGSW 1000      software trigger at 1 kHz
+	TRIGOFF          stop either trigger
+	LOAD STORM 20    load for the next captures: IDLE, UART or STORM <us>
+	CAPTURE 100      record 100 triggers and the strobes between them, then dump
+	STAT?            trigger, PSC, ARR, path, load, capture state
 */
 int main(void){
 
 	System_Clock_Init(); // Switch System Clock = 80 MHz
 	UART2_Init();
+	Capture_Init();      // TIM2 first, the I2C timeouts use it
 	Trigger_Init();
-	Capture_Init();
+	Load_Init();
+	OLED_Init();
+	Status_Show("IDLE");
 
 	while(1){
 		if (line_ready)
 			Cmd_Handle();
 
-		if (cap_state == CAP_DONE)
+		if (cap_state == CAP_DONE) {
+			Status_Show("DUMPING");
 			Capture_Dump();
+			Status_Show("IDLE");
+		}
 	}
 }

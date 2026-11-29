@@ -12,6 +12,11 @@ volatile char line_buf[LINE_MAX];
 volatile uint32_t line_ready=0;
 volatile uint32_t line_len=0;
 
+// LOAD UART: dummy lines, the analysis scripts skip them
+static const char load_line[] = "UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU\n";
+volatile uint32_t tx_load=0;
+volatile uint32_t tx_pos=0;
+
 void UART2_Init(void) {
 	RCC->APB1ENR1 |= RCC_APB1ENR1_USART2EN;
 
@@ -79,6 +84,17 @@ void USART2_IRQHandler(void) {
 
 	if (USART2->ISR & USART_ISR_ORE)
 		USART2->ICR = USART_ICR_ORECF;
+
+	if ((USART2->CR1 & USART_CR1_TXEIE) && (USART2->ISR & USART_ISR_TXE)) {
+		c = load_line[tx_pos];
+		USART2->TDR = c;
+		tx_pos++;
+		if (c == '\n') {
+			tx_pos = 0;
+			if (!tx_load) // only stop at the end of a line
+				USART2->CR1 &= ~USART_CR1_TXEIE;
+		}
+	}
 
 	if (USART2->ISR & USART_ISR_RXNE) {
 		c = USART2->RDR;

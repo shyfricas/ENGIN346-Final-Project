@@ -1,5 +1,8 @@
 #include "capture.h"
+#include "load.h"
 #include <stdio.h>
+
+#define DEBUG_PIN 10
 
 volatile uint32_t t_trig[CAPTURE_MAX];
 volatile uint32_t t_strobe[CAPTURE_MAX];
@@ -12,7 +15,8 @@ volatile uint32_t cap_state=CAP_IDLE;
 
 // TIM2 is the one time base: 32-bit, 80 MHz, 12.5 ns per tick, wraps after 53.7 s
 // PA.0 (A0)  = TIM2_CH1, AF1, trigger in (jumper from PA.8)
-// PB.10 (D6) = TIM2_CH3, AF1, strobe in from the function generator
+// PB.10 (D6) = TIM2_CH3, AF1, strobe in from the AD2
+// PA.10 (D2) = debug pin, toggled at TIM2 ISR entry for the scope
 void Capture_Init(void) {
 
 	RCC->AHB2ENR |= RCC_AHB2ENR_GPIOAEN | RCC_AHB2ENR_GPIOBEN;
@@ -30,6 +34,11 @@ void Capture_Init(void) {
 	GPIOB->AFR[1] |= (0x1<<(4*2));
 	GPIOB->PUPDR &= ~(0x3<<(2*10));
 	GPIOB->PUPDR |= (0x2<<(2*10));
+
+	GPIOA->MODER &= ~(0x3<<(2*DEBUG_PIN));
+	GPIOA->MODER |= (0x1<<(2*DEBUG_PIN));
+	GPIOA->OTYPER &= ~(1<<DEBUG_PIN);
+	GPIOA->OSPEEDR |= (0x3<<(2*DEBUG_PIN));
 
 	RCC->APB1ENR1 |= RCC_APB1ENR1_TIM2EN;
 
@@ -63,6 +72,7 @@ void Capture_Start(uint32_t n) {
 	n_overcapture = 0;
 	n_target = n;
 
+	Load_Start();
 	TIM2->SR = 0; // drop anything captured before the start
 	cap_state = CAP_CAPTURING;
 	TIM2->DIER |= TIM_DIER_CC1IE | TIM_DIER_CC3IE;
@@ -70,7 +80,10 @@ void Capture_Start(uint32_t n) {
 
 // week 1 version: timestamps go into RAM from the ISR, the DMA path comes in week 3
 void TIM2_IRQHandler(void) {
-	uint32_t sr = TIM2->SR;
+	uint32_t sr;
+
+	GPIOA->ODR ^= (1<<DEBUG_PIN);
+	sr = TIM2->SR;
 
 	if ((sr & TIM_SR_CC1IF) != 0) {
 		t_trig[n_trig] = TIM2->CCR1; // reading CCR1 clears CC1IF
@@ -94,6 +107,7 @@ void TIM2_IRQHandler(void) {
 
 	if (n_trig >= n_target) {
 		TIM2->DIER &= ~(TIM_DIER_CC1IE | TIM_DIER_CC3IE);
+		Load_Stop();
 		cap_state = CAP_DONE;
 	}
 }
@@ -103,6 +117,8 @@ void TIM2_IRQHandler(void) {
 // END,<n_trig>,<n_strobe>,<n_overcapture>
 void Capture_Dump(void) {
 	uint32_t i;
+
+	Load_Wait();
 
 	for (i=0; i<n_trig; i++)
 		printf("E,%u,%u,-,-\n", i, t_trig[i]);

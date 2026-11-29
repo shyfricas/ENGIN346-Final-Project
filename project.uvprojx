@@ -434,6 +434,21 @@
               <FileType>1</FileType>
               <FilePath>.\cmd.c</FilePath>
             </File>
+            <File>
+              <FileName>load.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\load.c</FilePath>
+            </File>
+            <File>
+              <FileName>I2C.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\I2C.c</FilePath>
+            </File>
+            <File>
+              <FileName>OLED.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\OLED.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>

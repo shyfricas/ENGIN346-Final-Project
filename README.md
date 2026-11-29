@@ -21,9 +21,11 @@ Wiring: jumper PA8 to PA0. Analog Discovery 2 strobe output (0 to 3.3 V) to PB10
 | Command | What it does |
 | --- | --- |
 | `TRIG <hz>` | Starts the trigger on PA8 at 10 to 10000 Hz, e.g. `TRIG 1000` |
-| `TRIGOFF` | Stops the trigger |
+| `TRIGSW <hz>` | Starts the software trigger on PA9 (D8) instead, e.g. `TRIGSW 1000`. Move the PA0 jumper to PA9 |
+| `TRIGOFF` | Stops either trigger |
+| `LOAD <type>` | Sets the load for the next captures: `LOAD IDLE`, `LOAD UART`, `LOAD STORM 5` or `LOAD STORM 20` |
 | `CAPTURE <n>` | Records the next n triggers and the strobes between them, then prints their times |
-| `STAT?` | Shows the trigger rate, the PSC and ARR in use, and whether a capture is running |
+| `STAT?` | Shows the trigger, the PSC and ARR in use, the load, and whether a capture is running |
 
 Every command replies `OK` or `ERR <code> <reason>`.
 

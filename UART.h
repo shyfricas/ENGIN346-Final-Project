@@ -12,5 +12,6 @@ uint8_t USART_Read(USART_TypeDef * USARTx);
 
 extern volatile char line_buf[LINE_MAX];
 extern volatile uint32_t line_ready;
+extern volatile uint32_t tx_load;
 
 #endif /* __STM32L476G_DISCOVERY_UART_H */

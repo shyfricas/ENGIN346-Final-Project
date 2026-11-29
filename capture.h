@@ -13,6 +13,8 @@ void Capture_Start(uint32_t n);
 void Capture_Dump(void);
 
 extern volatile uint32_t cap_state;
+extern volatile uint32_t n_trig;
+extern volatile uint32_t n_strobe;
 extern volatile uint32_t n_overcapture;
 
 #endif /* __P2_CAPTURE_H */

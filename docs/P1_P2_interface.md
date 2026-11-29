@@ -6,7 +6,7 @@ Draft by Team 2 (P2). Both teams agree on this page in week 1 and commit the sam
 | --- | --- |
 | P1 (slider controller) | Team 1, repo: **TBD** |
 | P2 (radar trigger and timestamping unit) | Team 2, [shyfricas/engin346-final-project](https://github.com/shyfricas/engin346-final-project) |
-| Version | 0.1 draft, Nov 28, 2026 |
+| Version | 0.2 draft, Nov 29, 2026 |
 | Agreed by | **TBD** (one name from each team, with the date) |
 
 ## Wires between the two boards
@@ -18,7 +18,7 @@ Tie every ground first (both boards, the AD2 or function generator, and the logi
 | Ground | GND | | GND | Shared ground for the link and the encoder tee |
 | Link P2 → P1 | PC4 (USART3 TX, AF7) | → | PC5 (USART3 RX, AF7) | Crossed |
 | Link P1 → P2 | PC5 (USART3 RX, AF7) | ← | PC4 (USART3 TX, AF7) | Crossed |
-| Trigger | PA8 (TIM1_CH1) | → | **TBD** (P1's reserved trigger-in pin) | Same wire that loops back to P2's PA0 and goes to the strobe source |
+| Trigger | PA8 (TIM1_CH1) | → | PB6 (D10, TIM4_CH1) | Same wire that loops back to P2's PA0 and goes to the strobe source. P1 keeps TIM4 free for it |
 | Encoder A | PA6 (TIM3_CH1, AF2) | ← | PA0 (TIM2_CH1) | Teed from the rig's encoder, so both boards count the same edges |
 | Encoder B | PA7 (TIM3_CH2, AF2) | ← | PA1 (TIM2_CH2) | Teed from the rig's encoder |
 
@@ -67,3 +67,4 @@ Example: `POS,18203400,24117,CRUISE`
 | Version | Date | Change |
 | --- | --- | --- |
 | 0.1 | Nov 28, 2026 | First draft from the P1 and P2 handouts |
+| 0.2 | Nov 29, 2026 | P1 trigger-in pin: PB6 (D10) |

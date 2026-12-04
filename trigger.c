@@ -55,6 +55,9 @@ static uint32_t find_psc_arr(uint32_t hz) {
 	uint32_t best_psc=0xFFFFFFFF, best_counts=0;
 
 	for (psc=0; psc<=0xFFFF; psc++) {
+		// past this hz*(psc+1) overflows 32 bits, and counts is under 1 anyway
+		if (hz > TIMER_CLK_HZ/(psc+1))
+			break;
 		counts = (TIMER_CLK_HZ + hz*(psc+1)/2) / (hz*(psc+1));
 		if (counts > 0x10000 || counts < 2)
 			continue;

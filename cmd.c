@@ -6,6 +6,7 @@
 #include "encoder.h"
 #include "load.h"
 #include "accel.h"
+#include "link.h"
 #include "OLED.h"
 #include <stdio.h>
 #include <string.h>
@@ -17,6 +18,7 @@
 // ERR 3 busy (capture running)
 // ERR 5 trigger is off
 // ERR 6 accelerometer not found
+// ERR 7 no reply from P1
 
 static int read_number(char *s, uint32_t *value) {
 	char *end;
@@ -62,7 +64,7 @@ static void put_us(char *s, uint32_t ticks) {
 }
 
 // trigger, path, load, capture state, last capture
-// only called between captures
+// only called between captures, except under LOAD OLED
 void Status_Show(const char *state) {
 	char s[32], a[12], b[12];
 
@@ -84,6 +86,8 @@ void Status_Show(const char *state) {
 		sprintf(s, "LOAD STORM %u US", load_us);
 	else if (load_mode == LOAD_UART)
 		sprintf(s, "LOAD UART");
+	else if (load_mode == LOAD_OLED)
+		sprintf(s, "LOAD OLED");
 	else
 		sprintf(s, "LOAD IDLE");
 	OLED_Line(3, s);
@@ -119,7 +123,7 @@ static void start_capture(char *arg, uint32_t latency) {
 		return;
 	}
 	printf("OK\n");
-	Status_Show("CAPTURING"); // the display stays idle from here until the dump
+	Status_Show("CAPTURING"); // the display stays idle from here until the dump, except L4
 	Capture_Start(n, latency);
 }
 
@@ -184,6 +188,8 @@ void Cmd_Handle(void) {
 			Load_Set(LOAD_IDLE, 0);
 		else if (arg != 0 && strcmp(arg, "UART") == 0)
 			Load_Set(LOAD_UART, 0);
+		else if (arg != 0 && strcmp(arg, "OLED") == 0)
+			Load_Set(LOAD_OLED, 0);
 		else if (arg != 0 && strcmp(arg, "STORM") == 0) {
 			if (!read_number(arg2, &n) || n == 0 || n > STORM_MAX_US) {
 				printf("ERR 2 STORM us must be 1 to %u\n", STORM_MAX_US);
@@ -192,7 +198,7 @@ void Cmd_Handle(void) {
 			Load_Set(LOAD_STORM, n);
 		}
 		else {
-			printf("ERR 2 LOAD IDLE, UART or STORM <us>\n");
+			printf("ERR 2 LOAD IDLE, UART, OLED or STORM <us>\n");
 			return;
 		}
 		printf("OK\n");
@@ -219,6 +225,17 @@ void Cmd_Handle(void) {
 	else if (strcmp(cmd, "WHOAMI?") == 0) {
 		printf("OK WHOAMI,0x%02X\n", accel_id);
 	}
+	else if (strcmp(cmd, "POS?") == 0) {
+		Link_Pos();
+	}
+	else if (strcmp(cmd, "LINK") == 0) {
+		if (!read_number(arg, &n) || n == 0 || n > LINK_MAX) {
+			printf("ERR 2 n must be 1 to %u\n", LINK_MAX);
+			return;
+		}
+		printf("OK\n");
+		Link_Test(n);
+	}
 	else if (strcmp(cmd, "STAT?") == 0) {
 		// OK STAT,<trigger>,<hz>,<psc>,<arr>,<path>,<load>,<state>,<overcaptures>,<enc>
 		printf("OK STAT,%s,%u,%u,%u,%s,", trig_name(), trig_hz, trig_psc, trig_arr, path_name());
@@ -226,6 +243,8 @@ void Cmd_Handle(void) {
 			printf("STORM%u,", load_us);
 		else if (load_mode == LOAD_UART)
 			printf("UART,");
+		else if (load_mode == LOAD_OLED)
+			printf("OLED,");
 		else
 			printf("IDLE,");
 		printf("%s,%u,%u\n", state_name(), n_overcapture, TIM3->CNT & 0xFFFF);

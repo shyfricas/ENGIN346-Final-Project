@@ -9,6 +9,7 @@ volatile uint32_t storm_ticks=0;
 // L0 IDLE:  nothing
 // L1 UART:  USART2 sends a dummy pattern by interrupt, one interrupt per byte
 // L2, L3 STORM: TIM6 at 20 kHz, the handler spins for <us>
+// L4 OLED:  the main loop keeps redrawing the display, polled I2C
 // only runs during a capture
 void Load_Init(void) {
 	RCC->APB1ENR1 |= RCC_APB1ENR1_TIM6EN;

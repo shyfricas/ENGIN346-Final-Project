@@ -6,6 +6,7 @@
 #define LOAD_IDLE   0
 #define LOAD_UART   1
 #define LOAD_STORM  2
+#define LOAD_OLED   3
 
 void Load_Init(void);
 void Load_Set(uint32_t mode, uint32_t us);

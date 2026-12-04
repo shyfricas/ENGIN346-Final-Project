@@ -6,7 +6,7 @@ Draft by Team 2 (P2). Both teams agree on this page in week 1 and commit the sam
 | --- | --- |
 | P1 (slider controller) | Team 1, repo: **TBD** |
 | P2 (radar trigger and timestamping unit) | Team 2, [shyfricas/engin346-final-project](https://github.com/shyfricas/engin346-final-project) |
-| Version | 0.2 draft, Nov 29, 2026 |
+| Version | 0.3 draft, Dec 3, 2026 |
 | Agreed by | **TBD** (one name from each team, with the date) |
 
 ## Wires between the two boards
@@ -68,3 +68,4 @@ Example: `POS,18203400,24117,CRUISE`
 | --- | --- | --- |
 | 0.1 | Nov 28, 2026 | First draft from the P1 and P2 handouts |
 | 0.2 | Nov 29, 2026 | P1 trigger-in pin: PB6 (D10) |
+| 0.3 | Dec 3, 2026 | P2 side implemented: `POS?` waits up to 100 ms for the reply, and P2 timestamps the request, the first reply byte and the end of the line |

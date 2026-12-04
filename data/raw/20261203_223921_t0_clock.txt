@@ -1,0 +1,4 @@
+# date: 2026-12-03T22:39:21
+# label: t0_clock
+# firmware_commit: 9ec8a8f-dirty
+TRIG 1000, AD2 measured 1001.12 Hz, averaged at least 10 s

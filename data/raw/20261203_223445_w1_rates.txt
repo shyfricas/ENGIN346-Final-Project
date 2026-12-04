@@ -1,0 +1,6 @@
+# date: 2026-12-03T22:34:45
+# label: w1_rates
+# firmware_commit: 9ec8a8f-dirty
+10 Hz: PSC 124 ARR 63999 set 10.0000 Hz (+0.000 ppm), AD2 10.011 Hz
+1000 Hz: PSC 1 ARR 39999 set 1000.0000 Hz (+0.000 ppm), AD2 1.0011 kHz (1001.1 Hz)
+10000 Hz: PSC 0 ARR 7999 set 10000.0000 Hz (+0.000 ppm), AD2 10.008 kHz (10008 Hz)

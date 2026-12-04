@@ -5,6 +5,7 @@
 #include "capture.h"
 #include "encoder.h"
 #include "load.h"
+#include "accel.h"
 #include "OLED.h"
 #include <stdio.h>
 #include <string.h>
@@ -15,6 +16,7 @@
 // ERR 2 bad argument
 // ERR 3 busy (capture running)
 // ERR 5 trigger is off
+// ERR 6 accelerometer not found
 
 static int read_number(char *s, uint32_t *value) {
 	char *end;
@@ -201,6 +203,21 @@ void Cmd_Handle(void) {
 	}
 	else if (strcmp(cmd, "LATENCY") == 0) {
 		start_capture(arg, 1);
+	}
+	else if (strcmp(cmd, "ACCEL") == 0) {
+		if (!read_number(arg, &n) || n == 0 || n > CAPTURE_MAX) {
+			printf("ERR 2 n must be 1 to %u\n", CAPTURE_MAX);
+			return;
+		}
+		if (accel_id != 0x47) {
+			printf("ERR 6 accelerometer not found, WHO_AM_I = 0x%02X\n", accel_id);
+			return;
+		}
+		printf("OK\n");
+		Accel_Capture(n);
+	}
+	else if (strcmp(cmd, "WHOAMI?") == 0) {
+		printf("OK WHOAMI,0x%02X\n", accel_id);
 	}
 	else if (strcmp(cmd, "STAT?") == 0) {
 		// OK STAT,<trigger>,<hz>,<psc>,<arr>,<path>,<load>,<state>,<overcaptures>,<enc>

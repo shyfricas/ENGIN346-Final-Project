@@ -449,6 +449,21 @@
               <FileType>1</FileType>
               <FilePath>.\OLED.c</FilePath>
             </File>
+            <File>
+              <FileName>encoder.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\encoder.c</FilePath>
+            </File>
+            <File>
+              <FileName>accel.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\accel.c</FilePath>
+            </File>
+            <File>
+              <FileName>link.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\link.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>

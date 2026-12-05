@@ -1,0 +1,7 @@
+# date: 2026-12-05T18:08:05
+# label: t4_summary
+# firmware_commit: db79412
+DMA L0: highest rate with no loss over 3 blocks = 80000 Hz (lost at 160000 Hz)
+DMA L3: highest rate with no loss over 3 blocks = 40000 Hz (lost at 80000 Hz)
+ISR L0: highest rate with no loss over 3 blocks = 320000 Hz (lost at 640000 Hz)
+ISR L3: highest rate with no loss over 3 blocks = 40000 Hz (lost at 80000 Hz)

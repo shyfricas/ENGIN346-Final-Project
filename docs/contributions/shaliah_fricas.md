@@ -1,17 +1,17 @@
 # Shaliah Fricas
 
-Draft from the commit history. Rewrite it in your own words, keep it to one page, and fill in the two sections marked below.
-
 ## What I owned
 
-- Host tools: `host/capture.py` (saves every dump with its run conditions), `analysis/analyze.py` (every statistic, PASS/FAIL against 10 us, plots), `host/run_tests.py` (one job per test).
-- `docs/interface_spec.md` (P1/P2 link) and `docs/test_plan.md`.
-- Tests: PA6/PA7 5 V check, DMA/ISR checkoff with the AD2 as the encoder, Test 5 dry run.
-- Presentation slides 19 to 27.
+- The host tools that every test runs through: `host/capture.py` sends the commands and saves each dump with its run conditions at the top, `analysis/analyze.py` does the statistics and PASS/FAIL against 10 us, and `host/run_tests.py` runs a whole test from one command.
+- The P1/P2 interface spec (`docs/interface_spec.md`) and the test plan (`docs/test_plan.md`).
+- The PA6/PA7 5 V check: the STM32L476 pin table lists both as FT_la, so the encoder can connect directly as long as they're used as digital inputs.
+- The DMA/ISR checkoff, with the AD2 standing in for the encoder: about 399 counts per trigger on both paths against 400 expected, and LATENCY gave 9 ticks (112.5 ns).
+- The Test 5 dry run: 4096 of 4096 triggers captured at 100 Hz on the DMA path, and the fit gave 24.94 mm/s against the 25 mm/s the AD2 was set to.
+- Presentation slides 19 to 27 and the demo video.
 
 ## What I helped with
 
-- Repository owner; reviewed and merged the Week 3 pull request (#3).
+- I own the repository. I reviewed and merged the Week 3 pull request (#3).
 
 ## Commits that show my work
 
@@ -21,11 +21,11 @@ Draft from the commit history. Rewrite it in your own words, keep it to one page
 
 ## A bug I found and fixed
 
-Symptom: On my Windows laptop, running python tools/analyze.py periods data/raw/t1_*.txt in the command prompt failed with "no such file": it was looking for a file literally named t1_*.txt.
+**Symptom:** On my Windows laptop, running `python tools/analyze.py periods data/raw/t1_*.txt` in the command prompt failed with "no such file". It was looking for a file literally named `t1_*.txt`.
 
-Cause: The script assumed the shell would expand * into the list of matching files before Python starts, which is what Mac and Linux terminals (and Git Bash) do. Windows cmd and PowerShell don't, so the script got the pattern as one filename and tried to open it. Most of our team works on Windows, so the script would have failed for everyone running it from cmd.
+**Cause:** The script assumed the terminal would expand `*` into the list of matching files before Python starts. Mac and Linux terminals do that, but Windows cmd and PowerShell don't, so the script got the pattern as one filename and tried to open it.
 
-Fix (commit c456423): After parse_args(), analyze.py runs each file argument through glob.glob(), sorts the matches, and stops with "no files match …" if a pattern finds nothing. It also prints the list of files it used. Now the command works from cmd, PowerShell or any other terminal.
+**Fix (commit c456423):** After `parse_args()`, the script runs each file argument through `glob.glob()`, sorts the matches, and stops with "no files match ..." if a pattern finds nothing. It also prints the list of files it used. The file was `tools/analyze.py` then and is `analysis/analyze.py` now.
 
 ## The part of the system I understand least
 

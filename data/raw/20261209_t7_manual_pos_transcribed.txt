@@ -1,0 +1,17 @@
+# date: 2026-12-09
+# label: t7_manual_pos
+# port: Tera Term at 460800 baud, P1 board on USART3 at 115200
+# run: POS? typed by hand, 10 times (5 with P1 idle, 5 during a cruise)
+# firmware_commit: not recorded (Tera Term session, not capture.py)
+# source: typed from the Tera Term screen, screenshots in docs/evidence/
+# note: preliminary Test 7. Reply: OK POS,<p1 t_us>,<p1 enc>,<p1 state>,<p2 enc>,<p1 - p2>,<response us>
+OK POS,107857136,0,IDLE,0,0,1850
+OK POS,110843915,0,IDLE,0,0,1852
+OK POS,112286990,0,IDLE,0,0,1850
+OK POS,211064206,-10569,IDLE,0,-10569,2290
+OK POS,259055276,-10569,IDLE,0,-10569,2290
+OK POS,331051963,-2335,CRUISE,0,-2335,2378
+OK POS,333276684,287,CRUISE,0,287,2202
+OK POS,334573539,1816,CRUISE,0,1816,2288
+OK POS,335839494,3306,CRUISE,0,3306,2289
+OK POS,395469295,10816,CRUISE,0,10816,2377

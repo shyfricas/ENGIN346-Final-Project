@@ -340,7 +340,7 @@
               <MiscControls></MiscControls>
               <Define></Define>
               <Undefine></Undefine>
-              <IncludePath></IncludePath>
+              <IncludePath>.\inc</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -387,82 +387,82 @@
             <File>
               <FileName>main.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\main.c</FilePath>
+              <FilePath>.\src\main.c</FilePath>
             </File>
             <File>
               <FileName>startup_stm32l476xx.s</FileName>
               <FileType>2</FileType>
-              <FilePath>.\startup_stm32l476xx.s</FilePath>
+              <FilePath>.\src\startup_stm32l476xx.s</FilePath>
             </File>
             <File>
               <FileName>stm32l476xx.h</FileName>
               <FileType>5</FileType>
-              <FilePath>.\stm32l476xx.h</FilePath>
+              <FilePath>.\inc\stm32l476xx.h</FilePath>
             </File>
             <File>
               <FileName>config.h</FileName>
               <FileType>5</FileType>
-              <FilePath>.\config.h</FilePath>
+              <FilePath>.\inc\config.h</FilePath>
             </File>
             <File>
               <FileName>SysClock.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\SysClock.c</FilePath>
+              <FilePath>.\src\SysClock.c</FilePath>
             </File>
             <File>
               <FileName>UART.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\UART.c</FilePath>
+              <FilePath>.\src\UART.c</FilePath>
             </File>
             <File>
               <FileName>UART_printf.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\UART_printf.c</FilePath>
+              <FilePath>.\src\UART_printf.c</FilePath>
             </File>
             <File>
               <FileName>trigger.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\trigger.c</FilePath>
+              <FilePath>.\src\trigger.c</FilePath>
             </File>
             <File>
               <FileName>capture.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\capture.c</FilePath>
+              <FilePath>.\src\capture.c</FilePath>
             </File>
             <File>
               <FileName>cmd.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\cmd.c</FilePath>
+              <FilePath>.\src\cmd.c</FilePath>
             </File>
             <File>
               <FileName>load.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\load.c</FilePath>
+              <FilePath>.\src\load.c</FilePath>
             </File>
             <File>
               <FileName>I2C.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\I2C.c</FilePath>
+              <FilePath>.\src\I2C.c</FilePath>
             </File>
             <File>
               <FileName>OLED.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\OLED.c</FilePath>
+              <FilePath>.\src\OLED.c</FilePath>
             </File>
             <File>
               <FileName>encoder.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\encoder.c</FilePath>
+              <FilePath>.\src\encoder.c</FilePath>
             </File>
             <File>
               <FileName>accel.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\accel.c</FilePath>
+              <FilePath>.\src\accel.c</FilePath>
             </File>
             <File>
               <FileName>link.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\link.c</FilePath>
+              <FilePath>.\src\link.c</FilePath>
             </File>
           </Files>
         </Group>

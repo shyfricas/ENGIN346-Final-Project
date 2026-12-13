@@ -4,15 +4,15 @@
 #  Reads one or more raw dumps saved by capture.py and prints the numbers the
 #  tests ask for. Several files = several blocks of the same cell, pooled.
 #
-#  python tools/analyze.py periods  data/raw/*_t1_hw_L0_b*.txt --hz 1000 --hist t1_hw_L0.png
-#  python tools/analyze.py latency  data/raw/*_t2_dma_L3_b*.txt
-#  python tools/analyze.py strobe   data/raw/*_t3_L0_b*.txt
-#  python tools/analyze.py accel    data/raw/*_t6*.txt --clock-ppm 12.5
-#  python tools/analyze.py clock    --measured 1000.0123 --nominal 1000
-#  python tools/analyze.py count    data/raw/*_t4_*.txt
-#  python tools/analyze.py velocity data/raw/*_t5_*.txt --counts-per-mm 100
-#  python tools/analyze.py link     data/raw/*_t7_*.txt
-#  python tools/analyze.py summary  t2        (one table row per cell, for the report)
+#  python analysis/analyze.py periods  data/raw/*_t1_hw_L0_b*.txt --hz 1000 --hist t1_hw_L0.png
+#  python analysis/analyze.py latency  data/raw/*_t2_dma_L3_b*.txt
+#  python analysis/analyze.py strobe   data/raw/*_t3_L0_b*.txt
+#  python analysis/analyze.py accel    data/raw/*_t6*.txt --clock-ppm 12.5
+#  python analysis/analyze.py clock    --measured 1000.0123 --nominal 1000
+#  python analysis/analyze.py count    data/raw/*_t4_*.txt
+#  python analysis/analyze.py velocity data/raw/*_t5_*.txt --counts-per-mm 100
+#  python analysis/analyze.py link     data/raw/*_t7_*.txt
+#  python analysis/analyze.py summary  t2        (one table row per cell, for the report)
 #
 #  All times in the dump are raw TIM2 ticks of 12.5 ns. Every difference uses
 #  unsigned 32-bit subtraction, (b - a) mod 2^32, so the wrap every 53.7 s is harmless.

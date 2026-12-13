@@ -14,7 +14,7 @@ Everyone runs their part on their own Nucleo and AD2 at the same time. Only Ahme
 
 The strobe for every test that uses one: AD2 output (0 to 3.3 V, check on the scope first) into PB10, one pulse 50 µs after each rising edge of PA8. Wire PA8 to the AD2 trigger input as well.
 
-Every run goes through `tools/run_tests.py`, so every dump in `data/raw/` keeps its date, commands, `STAT?` reply and firmware commit. Do not rename the files.
+Every run goes through `host/run_tests.py`, so every dump in `data/raw/` keeps its date, commands, `STAT?` reply and firmware commit. Do not rename the files.
 
 ## Who runs what
 
@@ -25,14 +25,14 @@ Every run goes through `tools/run_tests.py`, so every dump in `data/raw/` keeps 
 | Murad | `w2` (count check), OLED checkoff, `t3` (strobe delay), then `t7` at the P1 session | PA8 to PA0, strobe into PB10, AD2 logic analyzer on PA8 and PB10 | 1 h + P1 session |
 | Shaliah | DMA/ISR checkoff, the PA6/PA7 5 V check, `t5` at the P1 session, then the report tables | Encoder tee on PA6/PA7, link on PC4/PC5 | P1 session + 30 min |
 
-If Ahmed has no OLED, Murad runs the L4 cells: `python tools/run_tests.py --port COMx t2 --only L4`.
+If Ahmed has no OLED, Murad runs the L4 cells: `python host/run_tests.py --port COMx t2 --only L4`.
 
 ## Commands
 
 ```
-python tools/run_tests.py --port COM5 w1
-python tools/run_tests.py --port COM5 t0
-python tools/run_tests.py --port COM5 t2
+python host/run_tests.py --port COM5 w1
+python host/run_tests.py --port COM5 t0
+python host/run_tests.py --port COM5 t2
 ```
 
 The script tells you when to change a jumper and asks for AD2 readings. To redo one cell, add `--only`, for example `--only isr_L3`.
@@ -77,4 +77,4 @@ Mac Terminal: the same, with `cd "<your clone>"` on the first line.
 
 If GitHub refuses the push to main, push a branch instead (`git switch -c data-<name>`, `git push -u origin data-<name>`) and open a pull request.
 
-Then Shaliah runs `python tools/analyze.py summary t1`, `summary t2` and `summary t3` for the report tables.
+Then Shaliah runs `python analysis/analyze.py summary t1`, `summary t2` and `summary t3` for the report tables.

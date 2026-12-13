@@ -4,8 +4,8 @@
 #  through capture.py (so every dump keeps its run conditions), then runs
 #  analyze.py on what it just saved.
 #
-#  python tools/run_tests.py --port COM5 t2
-#  python tools/run_tests.py --port COM5 t2 --only dma_L4      (redo one cell)
+#  python host/run_tests.py --port COM5 t2
+#  python host/run_tests.py --port COM5 t2 --only dma_L4      (redo one cell)
 #
 #  Jobs: w1 w2 t0 t1 t2 t3 t4 t5 t6 t7   (see docs/test_plan.md)
 
@@ -25,7 +25,7 @@ LOADS = {
     "L4": "LOAD OLED",
 }
 
-ANALYZE = os.path.join(REPO, "tools", "analyze.py")
+ANALYZE = os.path.join(REPO, "analysis", "analyze.py")
 
 
 def wait(msg):
@@ -36,7 +36,7 @@ def wait(msg):
 
 def analyze(*args):
     cmd = [sys.executable, ANALYZE] + [str(a) for a in args]
-    print("\n$ python tools/analyze.py " + " ".join(str(a) for a in args[:1]) + " ...")
+    print("\n$ python analysis/analyze.py " + " ".join(str(a) for a in args[:1]) + " ...")
     subprocess.run(cmd)
 
 

@@ -11,7 +11,7 @@ pip install pyserial numpy matplotlib
 Runs one capture and saves the raw dump to `data/raw/`, with the run conditions as `#` lines at the top (date, commands, `STAT?` reply, firmware commit, notes). Commit these files. Results without their conditions earn no marks.
 
 ```
-python tools/capture.py --port COM5 --label t1_hw_L0_b1 --setup "TRIG 1000" "LOAD IDLE" --run "CAPTURE 4096" --note "AD2 strobe 50 us after trigger"
+python host/capture.py --port COM5 --label t1_hw_L0_b1 --setup "TRIG 1000" "LOAD IDLE" --run "CAPTURE 4096" --note "AD2 strobe 50 us after trigger"
 ```
 
 - `--port`: the ST-Link COM port (Device Manager on Windows, `ls /dev/tty.usbmodem*` on a Mac)
@@ -27,8 +27,8 @@ Close Tera Term first, since only one program can hold the COM port.
 Runs a whole test: every cell and block, with the right setup commands and labels, then runs `analyze.py` on the result. It stops and tells you when to change wiring, and asks for AD2 readings where a test needs them (they are saved to `data/raw/` too).
 
 ```
-python tools/run_tests.py --port COM5 t2
-python tools/run_tests.py --port COM5 t2 --only dma_L4     (redo one cell)
+python host/run_tests.py --port COM5 t2
+python host/run_tests.py --port COM5 t2 --only dma_L4     (redo one cell)
 ```
 
 | Job | What it runs |
@@ -50,14 +50,14 @@ Reads one or more dumps (several files = several blocks of one test cell) and pr
 
 | Test | Command |
 | --- | --- |
-| 0, clock check | `python tools/analyze.py clock --measured <Hz on PA8> --nominal 1000` |
-| 1, trigger jitter | `python tools/analyze.py periods data/raw/*t1_hw_L0_b*.txt --hz 1000 --hist t1_hw_L0.png` |
-| 2, pairing latency | `python tools/analyze.py latency data/raw/*t2_dma_L0_b*.txt` (prints PASS or FAIL against 10 µs) |
-| 3, strobe delay | `python tools/analyze.py strobe data/raw/*t3_L0_b*.txt` |
-| 4, rate limit | `python tools/analyze.py count data/raw/*t4_dma_L0*.txt` (records and overcaptures per block) |
-| 5, cross-check | `python tools/analyze.py velocity data/raw/*t5*.txt --counts-per-mm 100` |
-| 6, accelerometer clock | `python tools/analyze.py accel data/raw/*t6*.txt --clock-ppm <Test 0 result>` |
-| 7, link response | `python tools/analyze.py link data/raw/*t7*.txt` |
-| Report tables | `python tools/analyze.py summary t2` (also `t1`, `t3`): one Markdown row per cell |
+| 0, clock check | `python analysis/analyze.py clock --measured <Hz on PA8> --nominal 1000` |
+| 1, trigger jitter | `python analysis/analyze.py periods data/raw/*t1_hw_L0_b*.txt --hz 1000 --hist t1_hw_L0.png` |
+| 2, pairing latency | `python analysis/analyze.py latency data/raw/*t2_dma_L0_b*.txt` (prints PASS or FAIL against 10 µs) |
+| 3, strobe delay | `python analysis/analyze.py strobe data/raw/*t3_L0_b*.txt` |
+| 4, rate limit | `python analysis/analyze.py count data/raw/*t4_dma_L0*.txt` (records and overcaptures per block) |
+| 5, cross-check | `python analysis/analyze.py velocity data/raw/*t5*.txt --counts-per-mm 100` |
+| 6, accelerometer clock | `python analysis/analyze.py accel data/raw/*t6*.txt --clock-ppm <Test 0 result>` |
+| 7, link response | `python analysis/analyze.py link data/raw/*t7*.txt` |
+| Report tables | `python analysis/analyze.py summary t2` (also `t1`, `t3`): one Markdown row per cell |
 
 Every time difference is unsigned 32-bit subtraction, `(b - a) mod 2^32`, so the TIM2 wrap every 53.7 s does not break anything.

@@ -7,7 +7,7 @@
 #  every run goes through this script (or run_tests.py, which uses it).
 #
 #  Example (Test 1, hardware trigger, idle load):
-#    python tools/capture.py --port COM5 --label t1_hw_L0_b1 \
+#    python host/capture.py --port COM5 --label t1_hw_L0_b1 \
 #        --setup "TRIG 1000" "LOAD IDLE" --run "CAPTURE 4096" \
 #        --note "AD2 strobe 50 us after trigger"
 #

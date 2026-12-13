@@ -1,4 +1,4 @@
-[# ENGIN346-Final-Project
+# ENGIN346-Final-Project
 
 **Demo video:** [ENGIN346_P2_Demo](https://drive.google.com/file/d/1_3jub3nYDOyIz4h9x-b1F8-CCTiDHaxO/view?usp=sharing). About 6 minutes. The AD2 stands in for P1's encoder; P1's submission shows the motion stage.**Demo video:** _(link to be added)_
 

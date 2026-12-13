@@ -22,7 +22,7 @@ Tie every ground first (both boards, the AD2 or function generator, and the logi
 | Encoder A | PA6 (TIM3_CH1, AF2) | ← | PA0 (TIM2_CH1) | Teed from the rig's encoder, so both boards count the same edges |
 | Encoder B | PA7 (TIM3_CH2, AF2) | ← | PA1 (TIM2_CH2) | Teed from the rig's encoder |
 
-The encoder outputs are 5 V push-pull. P2 still has to confirm in the STM32L476 datasheet that PA6 and PA7 tolerate 5 V, or add the same divider P1 uses on PA0 and PA1. **TBD: P1's divider values.**
+The encoder outputs are 5 V push-pull. PA6 and PA7 are FT_la in the STM32L476 datasheet pin table, so they are 5 V tolerant as digital inputs and the encoder connects directly, without a divider (checked by Shaliah, Dec 9).
 
 Only P1's firmware drives the motor. P2 never moves the carriage.
 

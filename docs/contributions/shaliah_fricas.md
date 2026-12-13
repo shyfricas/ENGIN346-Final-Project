@@ -21,8 +21,12 @@ Draft from the commit history. Rewrite it in your own words, keep it to one page
 
 ## A bug I found and fixed
 
-_(Fill in: the symptom, how you found the cause, and the fix.)_
+Symptom: On my Windows laptop, running python tools/analyze.py periods data/raw/t1_*.txt in the command prompt failed with "no such file": it was looking for a file literally named t1_*.txt.
+
+Cause: The script assumed the shell would expand * into the list of matching files before Python starts, which is what Mac and Linux terminals (and Git Bash) do. Windows cmd and PowerShell don't, so the script got the pattern as one filename and tried to open it. Most of our team works on Windows, so the script would have failed for everyone running it from cmd.
+
+Fix (commit c456423): After parse_args(), analyze.py runs each file argument through glob.glob(), sorts the matches, and stops with "no files match …" if a pattern finds nothing. It also prints the list of files it used. Now the command works from cmd, PowerShell or any other terminal.
 
 ## The part of the system I understand least
 
-_(Fill in.)_
+The DMA setup for the encoder latch. I understand what it does: one trigger edge on PA0 makes the DMA copy the trigger time, the encoder count and the strobe time with no CPU involved, which is why it stays at 112.5 ns under any load. What I understand less is the register setup behind it: how setting CC2S = 10 maps TIM2 CH2 onto the same input as CH1, and how CSELR picks request 4 for DMA1 channels 5, 7 and 1.

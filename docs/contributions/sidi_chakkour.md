@@ -1,18 +1,18 @@
 # Sidi Chakkour
 
-Draft from the commit history. Rewrite it in your own words, keep it to one page, and fill in the two sections marked below.
+
 
 ## What I owned
 
-- Software trigger: TIM7 interrupt toggling PA9 (`trigger.c`).
-- Load conditions L1 to L3: USART2 dummy TX, TIM6 storm timed against TIM2->CNT (`load.c`).
-- Accelerometer: ICM-42688-P on SPI2, data ready on TIM2 CH4, ACCEL and WHOAMI? (`accel.c`).
+- Implemented the software trigger using TIM7 interrupts to toggle PA9 (`trigger.c`).
+- Developed load conditions L1 through L3 using USART2 transmissions and TIM6 interrupt storms to simulate different levels of CPU workload (`load.c`).
+- Accelerometer: Implemented communication with the ICM-42688-P accelerometer through SPI2, including the ACCEL and WHOAMI commands (`accel.c`).
 - Tests: Test 1 (8 cells) and Test 4.
 - Presentation slides 10 to 13.
 
 ## What I helped with
 
-- UART and capture changes for the load conditions.
+- Modifications to UART communication and the capture system to support different load conditions..
 
 ## Commits that show my work
 
@@ -22,8 +22,8 @@ Draft from the commit history. Rewrite it in your own words, keep it to one page
 
 ## A bug I found and fixed
 
-_(Fill in: the symptom, how you found the cause, and the fix.)_
+During Test 4, the DMA results indicated a lost event even though the recorded periods were consistent The likely cause was an additional edge arriving immediately after the capture ended. The testing script interpreted this as a missing event, which underestimated the maximum capture rate of DMA. Identifying this issue helped distinguish false event-loss indications from actual losses observed in the ISR method under heavy CPU loads
 
 ## The part of the system I understand least
 
-_(Fill in.)_
+The part I understand least is how the synchronization between TIM6 and TIM7 affects software-trigger jitter. I understand the individual purpose of each timer, but predicting how their interrupt timing and priorities interact under heavy CPU loads is more challenging.

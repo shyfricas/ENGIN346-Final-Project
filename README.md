@@ -2,6 +2,11 @@
 
 **Demo video:** _(link to be added)_
 
+## AI assistance
+
+The repository layout for the grading rubric was organized with help from Claude (Anthropic). That covers moving files into
+firmware/, host/ and analysis/, generating data/runs.csv, the figure script analysis/make_figures.py.
+
 Team 2 (P2): radar trigger and aperture-position timestamping unit on a NUCLEO-L476RG, register-level CMSIS, no HAL.
 Ahmed Ahmed, Shaliah Fricas, Sidi Chakkour, Murad Eyvazov. Final report: [`docs/report.pdf`](docs/report.pdf).
 

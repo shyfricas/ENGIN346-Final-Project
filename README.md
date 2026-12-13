@@ -1,15 +1,6 @@
-# ENGIN346-Final-Project
+[# ENGIN346-Final-Project
 
-**Demo video:** _(link to be added)_
-
-## AI assistance
-
-The repository layout for the grading rubric was organized with help from Claude (Anthropic). That covers moving files into
-firmware/, host/ and analysis/, generating data/runs.csv, the figure script analysis/make_figures.py.
-It also built the draft for all the contributions leaving the final input for us to write in.
-
-Team 2 (P2): radar trigger and aperture-position timestamping unit on a NUCLEO-L476RG, register-level CMSIS, no HAL.
-Ahmed Ahmed, Shaliah Fricas, Sidi Chakkour, Murad Eyvazov. Final report: [`docs/report.pdf`](docs/report.pdf).
+**Demo video:** [ENGIN346_P2_Demo](https://drive.google.com/file/d/1_3jub3nYDOyIz4h9x-b1F8-CCTiDHaxO/view?usp=sharing). About 6 minutes. The AD2 stands in for P1's encoder; P1's submission shows the motion stage.**Demo video:** _(link to be added)_
 
 ## Build and flash
 
@@ -88,3 +79,4 @@ docs/
   contributions/     one file per student
   evidence/          terminal screenshots for Test 7
 ```
+](https://drive.google.com/file/d/1_3jub3nYDOyIz4h9x-b1F8-CCTiDHaxO/view?usp=sharing)

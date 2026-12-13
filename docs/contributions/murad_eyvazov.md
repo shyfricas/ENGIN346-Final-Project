@@ -1,7 +1,5 @@
 # Murad Eyvazov
 
-Draft from the commit history. Rewrite it in your own words, keep it to one page, and fill in the two sections marked below.
-
 ## What I owned
 
 - Polled I2C1 driver with a 1 ms timeout and the SSD1306 status screen (`I2C.c`, `OLED.c`).
@@ -21,8 +19,12 @@ Draft from the commit history. Rewrite it in your own words, keep it to one page
 
 ## A bug I found and fixed
 
-_(Fill in: the symptom, how you found the cause, and the fix.)_
+**Symptom.** With the OLED unplugged, or the wrong address, the first screen update froze the firmware. The command line stopped answering because the I2C code waited forever for the TXIS flag.
+
+**Cause.** My first version of the driver only waited on the flag. A NACK or a stuck SDA line never sets it, so the loop never ended.
+
+**Fix.** Every wait now has a 1 ms limit, measured with TIM2, and it also stops early on a NACK. After a failure, `recover()` clears the NACK and waits for the STOP. If the bus is stuck, it switches the peripheral off and on. The draw call returns an error instead of hanging. The catch is that TIM2 must be running, or the timeout never fires, so it is started before the first OLED call.
 
 ## The part of the system I understand least
 
-_(Fill in.)_
+The I2C timing value `0x00702991` in the OLED driver. I decoded it into its fields (PRESC 0, SCLDEL 7, SDADEL 0, SCLH 41, SCLL 145). With the 80 MHz clock that gives about 400 kHz. I used the value from ST's example and checked that the OLED works with it. What I don't understand well is how the setup and hold delays (SCLDEL, SDADEL) are chosen from the rise and fall times, and why SCLL is so much longer than SCLH.
